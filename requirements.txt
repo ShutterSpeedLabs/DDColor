@@ -1,4 +1,3 @@
-dlib==19.24.2
 lmdb==1.4.1
 numpy==1.24.3
 opencv_python==4.7.0.72
