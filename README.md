@@ -83,6 +83,80 @@ or
 sh scripts/inference.sh
 ```
 
+### Batch Inference with Nested Folders (Recursive Processing)
+For processing large collections of images organized in folders and subfolders, use `infer_recursive.py`. This script maintains your folder structure in the output directory.
+
+**Basic Usage:**
+```sh
+python infer_recursive.py --input /path/to/input/folder --output /path/to/output/folder
+```
+
+**Advanced Options:**
+
+1. **Fixed Size Mode (Default)** - Faster processing, good for batch jobs:
+```sh
+python infer_recursive.py \
+  --input ./photos \
+  --output ./colorized \
+  --model_path ./modelscope/damo/cv_ddcolor_image-colorization/pytorch_model.pt \
+  --input_size 512 \
+  --model_size large
+```
+
+2. **Original Size Mode** - Best quality, preserves all image details:
+```sh
+python infer_recursive.py \
+  --input ./photos \
+  --output ./colorized \
+  --use_original_size \
+  --model_size large
+```
+
+3. **Custom Image Extensions:**
+```sh
+python infer_recursive.py \
+  --input ./photos \
+  --output ./colorized \
+  --extensions .jpg,.png,.tiff
+```
+
+**Parameters:**
+- `--input`: Input folder path (can contain subfolders)
+- `--output`: Output folder path (mirrors input structure)
+- `--model_path`: Path to model weights (default: modelscope path)
+- `--input_size`: Processing resolution, e.g., 256, 512, 768, 1024 (default: 512)
+- `--model_size`: Model variant - `tiny` or `large` (default: large)
+- `--use_original_size`: Process at original image resolution (slower but higher quality)
+- `--extensions`: Comma-separated image formats to process (default: .jpg,.jpeg,.png,.bmp,.tiff,.tif,.webp)
+
+**Example Folder Structure:**
+```
+Input:
+photos/
+├── vacation/
+│   ├── beach.jpg
+│   └── sunset.png
+└── family/
+    └── old_photos/
+        └── grandparents.jpg
+
+Output (after processing):
+colorized/
+├── vacation/
+│   ├── beach.jpg          (colorized)
+│   └── sunset.png         (colorized)
+└── family/
+    └── old_photos/
+        └── grandparents.jpg (colorized)
+```
+
+**Input Size Guide:**
+- `256`: Fastest, lower quality, minimal GPU memory
+- `512`: Balanced (recommended for most cases)
+- `768`: Higher quality, slower processing
+- `1024`: Best quality, requires powerful GPU
+- `--use_original_size`: Maximum quality, processes each image at its native resolution (adjusted to multiples of 32)
+
 ### Inference Using Hugging Face 
 Load the model via Hugging Face Hub:
 
